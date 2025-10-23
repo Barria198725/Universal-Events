@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Satisfacción - Universal Event</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-branding">
+                <img src="logo.png" alt="Logo de Universal Event" class="logo">
+                <h1 class="main-title">Universal Event</h1>
+            </div>
+            <h2>Encuesta de Satisfacción del Cliente</h2>
+            <p>Tu opinión nos ayuda a mejorar la calidad de nuestros eventos empresariales, sociales y recreativos.</p>
+        </header>
+
+        <form id="satisfactionForm">
+
+            <fieldset class="section-group">
+                <legend>Información Básica</legend>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo (Requerido):</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez">
+                    <span class="error-message" id="error-nombre"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="edad">Rango de Edad (Requerido):</label>
+                    <select id="edad" name="edad">
+                        <option value="">Selecciona tu rango...</option>
+                        <option value="18-25">18 - 25 años</option>
+                        <option value="26-40">26 - 40 años</option>
+                        <option value="41-55">41 - 55 años</option>
+                        <option value="56+">56 años o más</option>
+                    </select>
+                    <span class="error-message" id="error-edad"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Fecha en que se realizó el evento (Requerido):</label>
+                    <div class="date-group">
+                        <select id="dia" name="dia"><option value="">Día</option></select>
+                        <select id="mes" name="mes">
+                            <option value="">Mes</option>
+                            <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                            <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                            <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                            <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+                        </select>
+                        <select id="anio" name="anio"><option value="">Año</option></select>
+                    </div>
+                    <span class="error-message" id="error-fecha"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="section-group">
+                <legend>Detalles del Evento</legend>
+
+                <div class="form-group">
+                    <label>¿Cuál fue el tipo de evento? (Selecciona uno o más):</label>
+                    <div class="checkbox-options">
+                        <label><input type="checkbox" name="tipo-evento" value="empresarial"> Empresarial/Conferencia</label>
+                        <label><input type="checkbox" name="tipo-evento" value="comercial"> Comercial/Lanzamiento</label>
+                        <label><input type="checkbox" name="tipo-evento" value="social"> Social (Boda, Fiesta, etc.)</label>
+                        <label><input type="checkbox" name="tipo-evento" value="recreativo"> Recreativo/Cultural</label>
+                    </div>
+                    <span class="error-message" id="error-tipo-evento"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Con qué frecuencia realiza eventos con Universal Event? (Requerido):</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="frecuencia-eventos" value="primera"> Es la primera vez</label>
+                        <label><input type="radio" name="frecuencia-eventos" value="ocasional"> Ocasionalmente (1-2 veces al año)</label>
+                        <label><input type="radio" name="frecuencia-eventos" value="frecuente"> Frecuentemente (3+ veces al año)</label>
+                    </div>
+                    <span class="error-message" id="error-frecuencia-eventos"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿El evento cumplió con sus expectativas? (Requerido):</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="expectativas" value="si"> Sí, totalmente</label>
+                        <label><input type="radio" name="expectativas" value="parcial"> Parcialmente</label>
+                        <label><input type="radio" name="expectativas" value="no"> No</label>
+                    </div>
+                    <span class="error-message" id="error-expectativas"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="section-group rating-group">
+                <legend>Calidad del Servicio (Califica de 1 a 5)</legend>
+
+                <div class="form-group rating-item"><label>Puntualidad del equipo:</label><div class="radio-options-row" data-name="puntualidad">
+                    <label>1 <input type="radio" name="puntualidad" value="1"></label><label>2 <input type="radio" name="puntualidad" value="2"></label>
+                    <label>3 <input type="radio" name="puntualidad" value="3"></label><label>4 <input type="radio" name="puntualidad" value="4"></label>
+                    <label>5 <input type="radio" name="puntualidad" value="5"></label></div><span class="error-message" id="error-puntualidad"></span>
+                </div>
+                
+                <div class="form-group rating-item"><label>Atención y amabilidad del personal:</label><div class="radio-options-row" data-name="atencion">
+                    <label>1 <input type="radio" name="atencion" value="1"></label><label>2 <input type="radio" name="atencion" value="2"></label>
+                    <label>3 <input type="radio" name="atencion" value="3"></label><label>4 <input type="radio" name="atencion" value="4"></label>
+                    <label>5 <input type="radio" name="atencion" value="5"></label></div><span class="error-message" id="error-atencion"></span>
+                </div>
+
+                <div class="form-group rating-item"><label>Calidad de los suministros (catering, decoración):</label><div class="radio-options-row" data-name="suministros">
+                    <label>1 <input type="radio" name="suministros" value="1"></label><label>2 <input type="radio" name="suministros" value="2"></label>
+                    <label>3 <input type="radio" name="suministros" value="3"></label><label>4 <input type="radio" name="suministros" value="4"></label>
+                    <label>5 <input type="radio" name="suministros" value="5"></label></div><span class="error-message" id="error-suministros"></span>
+                </div>
+                
+                <div class="form-group rating-item"><label>Flexibilidad y Solución de Problemas (imprevistos):</label><div class="radio-options-row" data-name="flexibilidad">
+                    <label>1 <input type="radio" name="flexibilidad" value="1"></label><label>2 <input type="radio" name="flexibilidad" value="2"></label>
+                    <label>3 <input type="radio" name="flexibilidad" value="3"></label><label>4 <input type="radio" name="flexibilidad" value="4"></label>
+                    <label>5 <input type="radio" name="flexibilidad" value="5"></label></div><span class="error-message" id="error-flexibilidad"></span>
+                </div>
+
+                <div class="form-group rating-item"><label>Claridad y rapidez en la comunicación:</label><div class="radio-options-row" data-name="comunicacion">
+                    <label>1 <input type="radio" name="comunicacion" value="1"></label><label>2 <input type="radio" name="comunicacion" value="2"></label>
+                    <label>3 <input type="radio" name="comunicacion" value="3"></label><label>4 <input type="radio" name="comunicacion" value="4"></label>
+                    <label>5 <input type="radio" name="comunicacion" value="5"></label></div><span class="error-message" id="error-comunicacion"></span>
+                </div>
+
+                <div class="form-group rating-item"><label>Relación Calidad-Precio:</label><div class="radio-options-row" data-name="precio">
+                    <label>1 <input type="radio" name="precio" value="1"></label><label>2 <input type="radio" name="precio" value="2"></label>
+                    <label>3 <input type="radio" name="precio" value="3"></label><label>4 <input type="radio" name="precio" value="4"></label>
+                    <label>5 <input type="radio" name="precio" value="5"></label></div><span class="error-message" id="error-precio"></span>
+                </div>
+                
+                <div class="form-group rating-item"><label>¿Qué tan probable es que nos recomiendes? (1=Poco, 5=Mucho)</label><div class="radio-options-row" data-name="recomendar">
+                    <label>1 <input type="radio" name="recomendar" value="1"></label><label>2 <input type="radio" name="recomendar" value="2"></label>
+                    <label>3 <input type="radio" name="recomendar" value="3"></label><label>4 <input type="radio" name="recomendar" value="4"></label>
+                    <label>5 <input type="radio" name="recomendar" value="5"></label></div><span class="error-message" id="error-recomendar"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="section-group">
+                <legend>Comentarios Finales</legend>
+
+                <div class="form-group">
+                    <label for="comentarios">Comentarios y Sugerencias (Opcional):</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escribe aquí cualquier comentario adicional..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Podemos contactarte para más detalles sobre tu experiencia? (Requerido):</label>
+                    <div class="radio-options-row" data-name="contacto">
+                        <label><input type="radio" name="contacto" value="si"> Sí</label>
+                        <label><input type="radio" name="contacto" value="no"> No</label>
+                    </div>
+                    <span class="error-message" id="error-contacto"></span>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">Enviar Feedback</button>
+
+        </form>
+
+        <div id="confirmation-message" class="hidden confirmation-message">
+            <h2>¡Feedback Enviado!</h2>
+            <p>Muchas gracias por tomarte el tiempo de evaluar el servicio de Universal Event. Tu opinión es muy valiosa.</p>
+            <button type="button" class="reset-btn" onclick="location.reload()">Realizar Otra Encuesta</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

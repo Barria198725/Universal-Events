@@ -1,0 +1,107 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('satisfactionForm');
+    const confirmationMessage = document.getElementById('confirmation-message');
+
+    const diaSelect = document.getElementById('dia');
+    const mesSelect = document.getElementById('mes');
+    const anioSelect = document.getElementById('anio');
+    
+    // Cargar días
+    for (let i = 1; i <= 31; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        diaSelect.appendChild(option);
+    }
+    
+    // Cargar años (de 2030 a 2025)
+    const startYear = 2030;
+    const endYear = 2025;
+    
+    for (let i = startYear; i >= endYear; i--) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        anioSelect.appendChild(option);
+    }
+
+    const requiredGroups = [
+        'tipo-evento', 'frecuencia-eventos', 'expectativas', 
+        'puntualidad', 'atencion', 'suministros', 'flexibilidad', 'comunicacion', 
+        'precio', 'recomendar', 'contacto'
+    ];
+
+    const validateForm = () => {
+        let isValid = true;
+        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+        // Validar nombre
+        const nombreInput = document.getElementById('nombre');
+        if (nombreInput.value.trim() === "") {
+            document.getElementById('error-nombre').textContent = 'El nombre es un campo obligatorio.';
+            isValid = false;
+        }
+
+        // Validar edad
+        const edadSelect = document.getElementById('edad');
+        if (edadSelect.value === "") {
+            document.getElementById('error-edad').textContent = 'Debes seleccionar tu rango de edad.';
+            isValid = false;
+        }
+
+        // Validar fecha
+        if (diaSelect.value === "" || mesSelect.value === "" || anioSelect.value === "") {
+            document.getElementById('error-fecha').textContent = 'Debes seleccionar el día, mes y año del evento.';
+            isValid = false;
+        } else {
+            const date = new Date(anioSelect.value, mesSelect.value - 1, diaSelect.value);
+            if (date.getMonth() + 1 != mesSelect.value || date.getDate() != diaSelect.value) {
+                 document.getElementById('error-fecha').textContent = 'La fecha seleccionada no es válida.';
+                 isValid = false;
+            }
+        }
+
+        // Validar grupos requeridos
+        requiredGroups.forEach(groupName => {
+            let errorElement = document.getElementById(`error-${groupName}`);
+            
+            if (groupName === 'tipo-evento') {
+                const checkboxes = document.querySelectorAll(`input[name="${groupName}"]:checked`);
+                if (checkboxes.length === 0) {
+                    errorElement.textContent = 'Selecciona al menos un tipo de evento.';
+                    isValid = false;
+                }
+            } else {
+                const checkedRadio = document.querySelector(`input[name="${groupName}"]:checked`);
+                if (!checkedRadio) {
+                    errorElement.textContent = 'Este campo de selección es obligatorio.';
+                    isValid = false;
+                }
+            }
+        });
+        
+        return isValid;
+    };
+
+    // Enviar formulario
+    form.addEventListener('submit', (event) => {
+        event.preventDefault(); 
+
+        if (validateForm()) {
+            form.classList.add('hidden');
+            confirmationMessage.classList.remove('hidden');
+        } else {
+            alert('Por favor, completa todos los campos requeridos y corrige los errores marcados en rojo.');
+        }
+    });
+    
+    // Efecto visual al enfocar campos
+    document.querySelectorAll('input[type="text"], select, textarea').forEach(input => {
+        input.addEventListener('focus', (e) => {
+            e.target.closest('.form-group').style.boxShadow = `0 0 0 2px rgba(0, 188, 212, 0.5)`;
+        });
+        input.addEventListener('blur', (e) => {
+            e.target.closest('.form-group').style.boxShadow = `none`;
+        });
+    });
+});
